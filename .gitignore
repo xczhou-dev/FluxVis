@@ -1,0 +1,17 @@
+build/
+benchmark_results/
+fluxvis_test_artifacts/
+fluxvis_security_fixtures/
+*.raw
+*.vti
+*.pvti
+*.zfp
+*.obj
+*.png
+*.out
+*.err
+__pycache__/
+*.pyc
+.DS_Store
+.vscode/
+.idea/

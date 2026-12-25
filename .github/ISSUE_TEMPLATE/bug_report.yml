@@ -1,0 +1,35 @@
+name: Bug Report
+description: Report a bug, build failure, or unexpected rendering/compression output
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Problem Description
+      description: Describe the issue clearly and concisely.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      description: Commands, input parameters, or minimal C++ snippet.
+      placeholder: |
+        1. cmake -S . -B build
+        2. ./build/fluxvis-render ...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, compiler version, CMake version, MPI implementation (if applicable).
+      placeholder: "Ubuntu 24.04, GCC 13.2, CMake 3.28, OpenMPI 4.1.6"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / Error Output
+      render: shell

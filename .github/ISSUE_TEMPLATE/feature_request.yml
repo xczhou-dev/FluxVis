@@ -1,0 +1,25 @@
+name: Feature Request
+description: Propose a new filter, colormap, I/O format, benchmark, or API enhancement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation / Use Case
+      description: What scientific visualization or HPC workflow problem does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Design
+      description: Outline the proposed API, CLI option, or module change.
+    validations:
+      required: true
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Core Design Constraints
+      options:
+        - label: Keeps FluxVis core free of OpenGL/X11/VTK/ParaView runtime dependencies
