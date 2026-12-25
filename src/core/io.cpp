@@ -108,7 +108,7 @@ int base64_value(unsigned char c) {
 
 std::vector<unsigned char> base64_decode(const std::string& text) {
     std::vector<unsigned char> out;
-    int val = 0;
+    std::uint32_t val = 0;
     int bits = -8;
     for (std::size_t i = 0; i < text.size(); ++i) {
         const unsigned char c = static_cast<unsigned char>(text[i]);
@@ -116,10 +116,10 @@ std::vector<unsigned char> base64_decode(const std::string& text) {
         if (c == '=') break;
         const int x = base64_value(c);
         if (x < 0) continue;
-        val = (val << 6) + x;
+        val = (val << 6) | static_cast<std::uint32_t>(x);
         bits += 6;
         if (bits >= 0) {
-            out.push_back(static_cast<unsigned char>((val >> bits) & 0xff));
+            out.push_back(static_cast<unsigned char>((val >> static_cast<unsigned int>(bits)) & 0xffu));
             bits -= 8;
         }
     }
@@ -329,8 +329,11 @@ Volume read_vti(const std::string& path) {
         std::memcpy(out.values.data(), payload, count * sizeof(float));
     } else if (type == "Float64") {
         if (payload_bytes < count * sizeof(double)) fail("VTI Float64 payload too short");
-        const double* src = reinterpret_cast<const double*>(payload);
-        for (std::size_t i = 0; i < count; ++i) out.values[i] = static_cast<float>(src[i]);
+        for (std::size_t i = 0; i < count; ++i) {
+            double d = 0.0;
+            std::memcpy(&d, payload + i * sizeof(double), sizeof(double));
+            out.values[i] = static_cast<float>(d);
+        }
     } else {
         fail("Unsupported VTI scalar type: " + type);
     }
